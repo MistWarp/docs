@@ -15,7 +15,7 @@ Keyboard shortcuts shown below use `Ctrl` on Windows/Linux and `⌘` on macOS. T
 - **Save now** (`Ctrl+S`) saves to wherever the project currently lives. When you are signed in and the project belongs to you, this uploads to MistWarp. See [project management](/editor/project-management).
 - **Save as a copy** (`Ctrl+Shift+S`) saves a new, independent copy.
 - **Remix** starts a new project based on the current one.
-- **Save to MistWarp** / **Remix to MistWarp** uploads the project to your account. It is disabled with a **No new changes** tooltip when the saved project is already current. Uploading never publishes it on its own; sharing happens separately on the site.
+- **Save to MistWarp** / **Remix to MistWarp** uploads the project to your account. It is disabled with a **No new changes** tooltip when the saved project is already current. A new project, remix, or Scratch import can be shared from the save window; to change sharing on a saved project, use its project page.
 - **See project page** opens this project's page on the community site (shown once the project exists on MistWarp).
 - **Load from your computer** (`Ctrl+O`) opens an `.sb3` file from disk.
 - **Save to (filename)** and **Save as...** save an `.sb3` to your computer. On browsers that support the File System Access API you can save back to the same file; otherwise you get a normal download.

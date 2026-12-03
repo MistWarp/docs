@@ -35,7 +35,9 @@ To make a copy that saves independently, use **File, Save as a copy** (`Ctrl+Shi
 
 ## Sharing
 
-Sharing is done on the community site, not from the editor's save action. Once a project is saved to your MistWarp account, open its project page (**File, See project page**, or the account area on the [menu bar](/editor/menu-bar)) and use the **Share** button there. Sharing makes the project visible to others and gives it a public page and player. You control visibility from the site.
+When you save a new project, the save window has a **Share it so other people can play it** checkbox. The box starts ticked for remixes and projects imported from Scratch, and you can untick it to keep the saved project private. Sharing makes the project visible to others and gives it a public page and player.
+
+To share or unshare a project you already saved, open its project page (**File, See project page**, or the account area on the [menu bar](/editor/menu-bar)) and use the **Share** button there. You control visibility from the site.
 
 ## Remixing
 
