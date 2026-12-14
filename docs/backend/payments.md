@@ -35,7 +35,8 @@ Tests: `python3 -m unittest scripts/test_refund_project_sales.py`, and with a co
 
 Set the MistWarp Rotur App's webhook to `https://api.mistwarp.org/v1/rotur/webhook` on rotur.dev/me/developer, with privacy requests on, and put its signing secret in `ROTUR_WEBHOOK_SECRET`.
 
-- `user.deleted`, `user.left` and `user.banned` erase everything MistWarp holds about that person, the same as deleting their data from Settings (see [Erasing an account](/backend/accounts#erasing-an-account)). Rotur requires that within 30 days, and MistWarp does it straight away.
+- `user.left` ends the person's active MistWarp sessions while keeping their user ID, projects, profile and other MistWarp data intact, so signing back into MistWarp restores access to all their stuff.
+- `user.deleted` and `user.banned` erase everything MistWarp holds about that person, the same as deleting their data from Settings (see [Erasing an account](/backend/accounts#erasing-an-account)). Rotur requires that within 30 days, and MistWarp does it straight away.
 - A `privacy.request` for `erasure` does the same. One for `access` sends them a MistWarp notification pointing to the download in Settings.
 - `payment.completed` finishes the purchase it names (see Payments).
 
