@@ -59,6 +59,18 @@ Notifications about content an organisation owns (loves, comments, remixes, revi
 
 The Rotur groups integration (`/v1/groups/:tag` and the `groupTag` field) was removed. Organisations replace it.
 
+## Project discovery
+
+**More like this** (`GET /v1/projects/:id/related`) compares what projects are about. For each public project, the server sends Cloudflare's `@cf/google/embeddinggemma-2` model a short summary and the thumbnail, and keeps the vector that comes back in the `project_vectors` collection. The summary has the title, tags, description, instructions, sprite and costume names, text from say and ask blocks, custom blocks, extensions, variable names and controls.
+
+A background job checks for changes every two minutes, up to 100 projects at a time, so existing projects are filled in the same way as new ones. A project is only sent again when its summary or thumbnail changes. When a project stops being public, its vector is deleted on the next check, even if matching has been turned off.
+
+A list of six has up to four similar projects, then one the same players stayed in, one from the same creator, and small projects that change daily. It has one popular project at most, and each creator gets one chance in the draw for small projects. Projects with almost nothing to compare are left out of both. Until 30 projects have vectors, or when `CLOUDFLARE_ACCOUNT_ID` or `CLOUDFLARE_AI_TOKEN` is empty, the list uses creators, tags and Trending instead.
+
+**Featured** (`GET /v1/projects/featured`) has nine projects a day. Three places are for projects shared in the last two weeks, and a creator gets one of those turns every two weeks however many projects they share.
+
+The site counts how often projects are seen and opened with `POST /v1/events/projects`, which takes `{surface, shown, opened}`: `surface` is `featured`, `trending`, `recent`, `explore`, `related` or `next`, `shown` is a list of project IDs and `opened` is one ID. Nothing about the visitor is stored. Admins read the totals from `GET /v1/admin/discovery?days=14`, and they are kept for 90 days. Anyone can send these events, so rankings must not use them.
+
 ## Development feed
 
 `/v1/development/pulls` lists MistWarp's own open and recently merged pull requests, and `/v1/roadmap` resolves the ones linked to each entry.
