@@ -11,6 +11,23 @@ The Explore page finds projects by title, creator, and tag. It has four sort mod
 
 Category buttons apply common tags. Select **Load more** to continue through the complete result set.
 
+## AI use
+
+The first time you share a project, MistWarp asks whether you used AI to make it:
+
+- **No AI** says so on the project page.
+- **Some AI** adds an "AI-assisted" tag to the thumbnail.
+- **Mostly AI** adds an "AI-made" tag to the thumbnail.
+- **Prefer not to say** leaves the project without a tag, and its page says you haven't said.
+
+You can also pick what AI helped with. Change your answer in the project page's **Details** tab, or under **Publishing** when you manage the project. The answer doesn't change how a project is ranked.
+
+A remix gets its own answer. If the original is labelled as using AI, the remix's **Details** tab says so.
+
+To see less AI, choose **Hide AI-made**, **Hide all AI** or **Only "no AI"** under **AI use** on Explore, or next to the sort buttons in search. Your browser remembers the choice and also uses it on the home page and for project suggestions. Projects whose creator hasn't answered stay visible unless you choose **Only "no AI"**.
+
+You can [report a project](/community/safety-and-account-controls#unlabelled-ai) that uses AI without saying so.
+
 ## Spaces
 
 A space collects projects around a group or purpose. MistWarp has three space types:

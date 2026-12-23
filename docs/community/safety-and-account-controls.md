@@ -19,6 +19,16 @@ Use the report button on a project, profile, or comment when content breaks the 
 
 Use the [support page](https://mistwarp.org/support) for private account help, safety concerns, legal requests, and moderation appeals. Product bugs belong on the [Roadmap](https://mistwarp.org/roadmap), where other users can confirm them and follow their status.
 
+### Unlabelled AI
+
+To report a project that uses AI without a label, choose **Uses AI without saying so** in the report window and pick what looks AI-made. Reports never add a label by themselves:
+
+1. When three people have reported a project, its creator is asked to add a label or say it doesn't use AI. Reports from accounts less than 7 days old don't count towards the three.
+2. If the creator adds a label, that settles it.
+3. If they say it doesn't use AI, or don't answer within 7 days, a moderator decides.
+
+Creators never see who reported them. A label set by a moderator can only be changed by a moderator, so use the [support page](https://mistwarp.org/support) if it's wrong.
+
 ## Export or delete MistWarp data
 
 Open **Settings**, then **Your data** to download a JSON export or delete the data attached to your MistWarp profile.

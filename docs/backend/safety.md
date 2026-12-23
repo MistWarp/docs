@@ -20,6 +20,21 @@ Who a report is about, and the snapshot sent with it, are worked out by mistwarp
 
 A report Rotur couldn't be reached for stays pending and is filed by the five-minute reconcile loop. One closed in MistWarp before Rotur had it is closed on Rotur as soon as it's filed.
 
+## AI labels
+
+A project's `aiDisclosure` is `{level, uses, setBy}`. `level` is empty (not stated), `none`, `assisted` or `generated`, and `uses` lists any of `code`, `art`, `audio` and `writing`. Send it in `POST /v1/projects`, `POST /v1/projects/:id/remix` or `PUT /v1/projects/:id`. Editor sessions can set it when they create a project but can't change it. Lists carry the level as `aiLevel`, and `/v1/explore`, `/v1/projects/random` and `/v1/projects/:id/related` take `ai=hide-generated`, `hide-ai` or `declared-none`.
+
+`POST /v1/projects/:id/ai-report` with `{uses, details}` reports undisclosed AI. These reports are kept in the `ai_reports` collection, one document per project, and are not filed with Rotur. Reporters always get the same answer, whether or not their report counts. An account that is new, banned or shadow banned doesn't count towards the threshold.
+
+| State | Meaning |
+| --- | --- |
+| `open` | Fewer than three counted reports |
+| `asked` | The creator has an `ai_label_request` notification, and `aiLabelRequest` in the project response |
+| `review` | One report with the category `undisclosed_ai` is in the moderation queue |
+| `closed` | Settled by the creator's label or a moderator |
+
+A creator who answers `none`, or removes a label they added after being asked, sends the project to `review`. So does not answering for 7 days, which the five-minute maintenance loop checks. The `label_ai` report action takes `{level, uses}` and sets `setBy` to `moderator`, after which the creator's changes are refused with `ai_label_locked`. An admin can lift the label by sending an empty level to `PUT /v1/projects/:id`. People whose reports were settled can't report the same project again.
+
 ## Error reports
 
 The editor and community site send uncaught errors to `POST /v1/errors`, from `EDITOR_ORIGIN` or an origin in `ERROR_REPORT_ORIGINS`. A report holds the error message and stack, the kind of page (its address with IDs, usernames, query and fragment removed), the browser name, major version and operating system, the viewport, the app version and the time. It never holds the username, the project ID, the full user agent or the IP address, and resolving a report does not record who resolved it. Email addresses, URL queries, avatar usernames and usernames, class, student or project IDs in API and file paths are removed from the message and stack too. Admins read them through `GET /v1/admin/errors`.
