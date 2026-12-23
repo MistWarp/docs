@@ -27,6 +27,9 @@ The server loads `.env` from the directory it runs in. A value is looked up in t
 | R2_ACCESS_KEY_ID | | R2 access key |
 | R2_SECRET_ACCESS_KEY | | R2 secret key |
 | R2_PUBLIC_BASE | | Public custom domain for the bucket |
+| CLOUDFLARE_ACCOUNT_ID | | Cloudflare account that runs the embedding model for project matching. Matching is off while this or the token is empty (see [Project discovery](/backend/community#project-discovery)) |
+| CLOUDFLARE_AI_TOKEN | | Cloudflare API token with only the Workers AI permission |
+| CLOUDFLARE_API_BASE | https://api.cloudflare.com/client/v4 | Cloudflare API, only changed for testing |
 | GITEA_URL | https://git.rotur.dev | Optional Rotur Git instance |
 | GITEA_ADMIN_TOKEN | | Optional Rotur Git integration token |
 | EDITOR_ORIGIN | https://mistwarp.org | Public editor base URL used in links |
