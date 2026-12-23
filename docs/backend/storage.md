@@ -10,6 +10,12 @@ How projects are uploaded, stored and versioned, how storage limits are counted,
 
 The editor POSTs a sparse sb3 to `POST /v1/projects/:id/upload` (multipart, fields `project` and optional `thumbnail`). The server extracts at most 256 MiB of `project.json`, validates it incrementally, requires asset filenames to match their content, and limits every asset to 10 MiB and all assets to 50 MiB. The JSON is accepted only when its gzip representation is at most 20 MiB.
 
+### Build detection
+
+After an upload is accepted, the server reads the stored `project.json` and saves how the project was built as `builtWith` on the project record: `code` for projects made with a code tool or script such as goboscript, `javascript` for projects that run mostly on embedded JavaScript, and empty for everything else, including files it could not read. Project responses include `builtWith`. Remixes copy it from the original until their first upload, and a pull request merge copies it from the merged project.
+
+The explore, random and related lists accept `built=blocks`, `built=code` or `built=javascript`. Projects stored before detection existed are checked once in the background when the server starts.
+
 ### Commit inspection
 
 The read-only commit endpoints inspect the stored `.mwp` on the server. Clients do not need to download the complete workspace to render history or browse an old revision.

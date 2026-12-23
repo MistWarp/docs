@@ -28,6 +28,18 @@ To see less AI, choose **Hide AI-made**, **Hide all AI** or **Only "no AI"** und
 
 You can [report a project](/community/safety-and-account-controls#unlabelled-ai) that uses AI without saying so.
 
+## Built with
+
+MistWarp looks at each uploaded project file to see how it was built:
+
+- **Code tools**: most of its variables were made by a compiler or script, such as goboscript, rather than the block editor.
+- **JavaScript**: much of it runs on JavaScript stored in the project, or on iframe or eval blocks.
+- **Blocks**: everything else, including projects MistWarp isn't sure about.
+
+Choose one under **Built with** on Explore, or next to the sort buttons in search. If you choose **Blocks**, your browser remembers it and also uses it on the home page and for project suggestions.
+
+Projects made with code tools or JavaScript say so on the **Details** tab. This isn't an AI label and doesn't affect ranking. MistWarp checks again each time the creator saves, so the answer can change.
+
 ## Spaces
 
 A space collects projects around a group or purpose. MistWarp has three space types:
