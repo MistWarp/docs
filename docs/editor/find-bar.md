@@ -1,34 +1,49 @@
 ---
-title: The find bar
+title: Search and the find bar
 ---
 
-The find bar is a search box built into the editor's tab row (next to the Scripts, Costumes, and Sounds tabs). It jumps you straight to a block, variable, custom block, costume, or sound in the current sprite, which makes navigating large projects far quicker than scrolling.
+There are two ways to search in the editor. **Search everything** (`Ctrl+K`) is the quickest way to add a block, open a sprite or run a command. The **find bar** (`Ctrl+F`) looks only through your project and steps through every place something is used. On macOS, use `Cmd` instead of `Ctrl`.
 
-## Opening it
+## Search everything
 
-Press `Ctrl+F` (`Cmd+F` on macOS) to focus the find bar, or click it. On narrow windows it collapses to a magnifier icon that expands when clicked. The find bar is available on the Scripts, Costumes, and Sounds tabs in Blocks mode.
+Press `Ctrl+K` anywhere in the editor, even while typing in a text box or in Code mode, and type what you want. Before you type, it shows your recent choices, common commands and your sprites. Press `Ctrl+K` again or `Escape` to close it.
 
-## What it finds
+| Group | What it does |
+| --- | --- |
+| Add a block | Type a block the way you would read it, such as `say hello` or `if x = 1`. Press Enter to place it, or drag it into your scripts. `Tab` completes the name. |
+| In project | Finds blocks, variables, lists, messages and custom blocks in every sprite, and goes to them. |
+| Sprites, Costumes and Sounds | Opens the one you pick, in whichever sprite it is. |
+| Commands | Runs things such as saving, the green flag, the settings or an extension, and shows their shortcuts. |
+| Help | Opens a help page. |
 
-On the **Scripts** tab, typing filters a dropdown of matches in the current sprite or stage:
+Use the filters under the search box to see one group only. You can also type a sum, such as `12 * (3 + 4)`, to see the answer.
 
-- Hat blocks: `when green flag clicked`, `when I receive`, broadcasts, clone starts, and other event hats.
-- Custom block definitions.
-- Ordinary blocks, matched by name or by the text in their inputs.
-- Variables and lists (both global and per-sprite, labelled accordingly).
+Shift+Click or middle-click an empty part of the workspace to open a smaller search for blocks right there.
 
-On the **Costumes** and **Sounds** tabs, it searches the names of that sprite's costumes or sounds and jumps the list to your pick.
+On phones, open it with the magnifier button under the block categories.
 
-## Navigating results
+## The find bar
 
-- **Arrow Up / Down** move through the dropdown; **Enter** goes to the next match.
-- **F3** and **Shift+F3** step forward and back through matches.
-- **Escape** clears the search, then closes the bar.
-- Selecting a result **scrolls the workspace to that block** so it is in view.
+The find bar is the search box next to the Scripts, Costumes and Sounds tabs. Click it or press `Ctrl+F`. It is available in Blocks mode.
 
-When a match appears in several places (a variable used many times, or a custom block with several callers), a small **carousel** shows `current / total` with arrows; cycle through each occurrence with the left/right arrows and the workspace scrolls to each in turn.
+On the **Scripts** tab, it first shows an outline of the current sprite: its scripts, custom blocks, messages, variables and lists. Typing searches the blocks too, and results in other sprites are listed below the ones in the current sprite.
 
-You can toggle **case-sensitive** matching (the `Aa` button) and **regular expression** matching (the `.*` button). Shift-clicking or middle-clicking a block in the workspace opens the find bar focused on that block's variable, custom block, or broadcast, as a reverse lookup.
+On the **Costumes** and **Sounds** tabs, it searches the names of the costumes or sounds in every sprite.
+
+### Going through the results
+
+- **Arrow Up** and **Arrow Down** move through the results.
+- **Enter** goes to the result, and again to the next place it is used. **Shift+Enter** goes back. The result shows where you are, such as `2 of 14`.
+- **F3** and **Shift+F3** do the same as Enter and Shift+Enter.
+- **Escape** clears the search, then closes the list.
+
+Choosing a result in another sprite switches to that sprite.
+
+**Match case** and **Regular expression**, at the bottom of the list, change how text is compared.
+
+### Finding every use of something
+
+Shift+Click or middle-click a variable, message or custom block in the workspace to see everywhere it is used.
 
 ## See also
 
