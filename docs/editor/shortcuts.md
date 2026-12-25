@@ -46,7 +46,7 @@ MistWarp has keyboard shortcuts for the common editor actions, and they are rebi
 
 | Action | Shortcut |
 | --- | --- |
-| Spotlight search | `Ctrl+K` |
+| [Search everything](/editor/find-bar) | `Ctrl+K` |
 | Scripts tab | `Ctrl+1` |
 | Costumes tab | `Ctrl+2` |
 | Sounds tab | `Ctrl+3` |
