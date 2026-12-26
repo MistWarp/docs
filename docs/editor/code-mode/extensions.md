@@ -9,7 +9,7 @@ How to write an extension, step by step, is in [writing extensions in the editor
 ## Adding extensions
 
 - Right-click **Extensions** and choose **New extension** to create one. The form opens as a tab.
-- **Add extension** opens the extension library.
+- **Add extension** opens the extension window.
 - Drag a `.js` file from your computer onto **Extensions**. It always loads sandboxed. To run it without the sandbox, choose **Run unsandboxed** from the tab's **More actions** menu; a prompt shows the file name and the start of its code before you allow it.
 
 **Project**, **Show Extensions in Code Mode** (`Ctrl+Shift+E`) switches to Code mode and opens the folder.

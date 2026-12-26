@@ -22,7 +22,7 @@ Type in the search box at the top of the palette to filter blocks by name across
 
 ## Extensions add categories
 
-The **Add Extension** button in the bottom-left corner opens the [extension library](/extensions/overview). Adding an extension (such as [Pen](/extensions/pen), [Music](/extensions/music), or [Text to Speech](/extensions/text-to-speech)) appends a new category to the bottom of the palette with that extension's blocks. Some extensions also add a status button for connecting to hardware.
+The **Add Extension** button in the bottom-left corner opens the [extension window](/extensions/overview). Adding an extension (such as [Pen](/extensions/pen), [Music](/extensions/music), or [Text to Speech](/extensions/text-to-speech)) appends a new category to the bottom of the palette with that extension's blocks. Some extensions also add a status button for connecting to hardware.
 
 MistWarp also ships extra built-in blocks beyond vanilla Scratch; see [MistWarp extras](/blocks/mistwarp-extras).
 

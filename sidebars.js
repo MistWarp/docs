@@ -178,6 +178,7 @@ module.exports = {
         'backend/safety',
         'backend/payments',
         'backend/storage',
-        'backend/community'
+        'backend/community',
+        'backend/extension-store'
     ]
 };

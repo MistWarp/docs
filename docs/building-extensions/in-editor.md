@@ -11,7 +11,7 @@ You can write, test, and fix an extension without leaving MistWarp. Extensions a
 3. Pick **Blank** for a sandboxed extension with one reporter, or **Unsandboxed** for one that can reach the project, the stage, and the editor.
 4. Click **Create**. The extension loads, its category appears in the block palette, and its code opens as a tab in Code mode.
 
-You can also paste code into **Add Extension**, **Custom Extension**, **Text**, and click **Open in editor** instead of **Load**.
+You can also paste code into **Add Extension**, **Load from link or file**, **Text**, and click **Open in editor** instead of **Load**.
 
 ## Edit and apply
 

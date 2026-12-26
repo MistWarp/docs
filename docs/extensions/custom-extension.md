@@ -4,13 +4,13 @@ title: Custom extensions
 
 # Custom extensions
 
-The **Custom Extension** library item loads an extension that is not in the built-in list. You can point it at a URL, upload a local file, or paste JavaScript source code directly.
+**Load from link or file** loads an extension that is not in the extension window. You can point it at a URL, upload a local file, or paste JavaScript source code directly.
 
-Open **Add Extension** and choose **Custom Extension**.
+Open **Add Extension** and choose **Load from link or file**.
 
 ## Ways to load
 
-- **From a URL** - paste a link ending in `.js`. This is how community extensions from galleries like [extensions.mistium.com](https://extensions.mistium.com/) are loaded. The URL is saved with the project, so the extension reloads from the same URL whenever the project is opened.
+- **From a URL** - paste a link ending in `.js`. The URL is saved with the project, so the extension reloads from the same URL whenever the project is opened.
 - **From a file** - upload a `.js` file from your computer. The extension's code is embedded in the project.
 - **From text** - paste the JavaScript source directly.
 
