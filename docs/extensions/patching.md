@@ -42,6 +42,8 @@ Patching blocks only work when the compiler is turned on. The block bodies are s
 
 :::warning
 Patching runs whatever JavaScript you put in the block with the same access as the rest of the page. Treat it the same way you would treat any code you paste from the internet.
+
+When you open a project that already has these blocks, they stay off in the editor until you press **Turn on** in the notice. See [Custom Extensions](/extensions/custom-extension#opening-projects-that-use-custom-extensions).
 :::
 
 - Only use code you understand. A patching block can read and change anything the project can, including making network requests.

@@ -23,13 +23,23 @@ When you load a custom extension you choose whether to run it sandboxed or unsan
 
 As a user, prefer sandboxed unless the extension specifically needs unsandboxed access. If you are writing an extension, [Sandboxed](/building-extensions/sandbox) and [Unsandboxed](/building-extensions/unsandboxed) explain the trade-offs in detail.
 
-## The security prompt
+## Opening projects that use custom extensions
+
+Custom extensions in a project start by themselves, in the sandbox. There is no prompt, and they cannot reach your account or your other projects.
+
+Some things only work with full access to the page, so they start turned off in the editor:
+
+- raw JavaScript blocks from [Patching](/extensions/patching)
+- extensions that run code you type into a block, such as EvalPlus
+- custom extensions that refuse to run in the sandbox
+
+A notice lists what is off, with a **Turn on** button for each. You can close the notice and keep working. The project keeps those blocks when you save.
 
 :::warning
-Loading a custom extension runs someone else's code. Only load extensions from sources you trust.
+Code with full access could change or delete your projects. Only turn something on if you trust whoever made it.
 :::
 
-Before an extension from a URL or file runs, MistWarp shows a prompt telling you where it came from and letting you cancel. Unsandboxed extensions carry more risk because they are not isolated. If you did not intend to load an extension, or you do not recognise the source, cancel. A malicious extension can read your project, make network requests, and interfere with the page.
+What you turn on stays on until you open another project. On a project's page everything runs, because the player is kept apart from your account.
 
 ## After loading
 

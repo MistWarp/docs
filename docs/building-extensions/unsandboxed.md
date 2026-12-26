@@ -12,11 +12,11 @@ MistWarp decides how to load each extension:
 
 - **Loaded from a file or pasted code**: the custom-extension dialog has a "Run extension without sandbox" checkbox. You choose.
 - **Loaded from a URL**: it runs unsandboxed automatically only if the URL begins with one of these trusted prefixes exactly:
-  - `https://extensions.mistium.com/`
+  - `https://extensions.mistium.com/featured/`
   - `https://extensions.turbowarp.org/`
   - `http://localhost:8000/`
 
-  Any other URL loads sandboxed, unless the user manually chooses to trust it. There is no way to force an arbitrary URL to load unsandboxed, on purpose, to protect users from malicious extensions.
+  Any other URL loads sandboxed. If your extension then fails because it needs the page, MistWarp offers the user a **Turn on** button for it. There is no way to force an arbitrary URL to load unsandboxed, on purpose, to protect users from malicious extensions.
 
 Since you do not control the two gallery domains, during development you serve your extension from `http://localhost:8000/`. Point your [local server](/building-extensions/introduction) at port 8000. It must be `localhost` on port `8000` exactly; `127.0.0.1` and `0.0.0.0` will not be treated as trusted.
 
@@ -190,9 +190,9 @@ const Cast = Scratch.Cast;
 
 ## Permissioned APIs
 
-A sandboxed extension is walled off, so it can use `fetch` and similar freely. An unsandboxed extension runs with the page's full power, so it must ask permission before reaching out to the network, opening windows, or redirecting. This keeps the user in control of their privacy. These permission checks also block projects from smuggling in arbitrary JavaScript (for example a `javascript:` redirect URL).
+A sandboxed extension is walled off, so it can use `fetch` and similar freely. An unsandboxed extension runs with the page's full power, so it must check before reaching out to the network, opening windows, or redirecting. These checks stop projects from smuggling in arbitrary JavaScript (for example a `javascript:` redirect URL).
 
-Requests to some well-known static hosts may be approved automatically; others prompt the user. Do not assume either way. Your code must handle the user saying no, behaving as it would with no internet connection.
+Most checks answer straight away without asking the user. The microphone, camera, clipboard reading and location still ask. Any check can say no, so your code must handle that, behaving as it would with no internet connection.
 
 ### Network: fetch, WebSockets, images, audio
 
@@ -216,7 +216,7 @@ if (await Scratch.canFetch(src)) {
 
 ### Opening tabs or windows
 
-Use `Scratch.openWindow(url)` instead of `window.open(url)`. It always opens in a new tab or window. If you must call `window.open` yourself, gate it on `await Scratch.canOpenWindow(url)`:
+Use `Scratch.openWindow(url)` instead of `window.open(url)`. It always opens in a new tab or window, and only works shortly after a click or key press. If you must call `window.open` yourself, gate it on `await Scratch.canOpenWindow(url)`:
 
 ```js
 const win = await Scratch.openWindow(url);
@@ -226,7 +226,7 @@ const win = await Scratch.openWindow(url, 'width=400,height=400');
 
 ### Redirecting the page
 
-Use `Scratch.redirect(url)` instead of `location.href = url`, or gate on `await Scratch.canRedirect(url)`.
+Use `Scratch.redirect(url)` instead of `location.href = url`, or gate on `await Scratch.canRedirect(url)`. In the editor the page opens in a new tab instead, so nobody loses unsaved work.
 
 Other permission checks exist for device access: `Scratch.canRecordAudio()`, `canRecordVideo()`, `canReadClipboard()`, `canNotify()`, `canGeolocate()`, `canEmbed()`, `canDownload()`. See the [Scratch API reference](/api-reference/extension-api).
 

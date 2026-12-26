@@ -27,7 +27,7 @@ A few built-in extensions also need the internet to actually work (not just to l
 
 ## Loading a custom extension
 
-If an extension is not in the library, you can load it yourself from a URL, a local file, or pasted JavaScript source. Open the extension library and choose **Custom Extension**. See [Custom Extensions](/extensions/custom-extension) for the details, including the difference between sandboxed and unsandboxed extensions and the security prompt you will see.
+If an extension is not in the library, you can load it yourself from a URL, a local file, or pasted JavaScript source. Open the extension library and choose **Custom Extension**. See [Custom Extensions](/extensions/custom-extension) for the details, including the difference between sandboxed and unsandboxed extensions and what stays off until you turn it on.
 
 ## Compatibility with Scratch
 
