@@ -63,8 +63,12 @@ The worker needs Node.js 22 or newer:
 ```sh
 cd extension-reviewer
 npm ci
-EXTENSION_REVIEWER_KEY=... ANTHROPIC_API_KEY=... npm start
+EXTENSION_REVIEWER_KEY=... CLAUDE_CODE_OAUTH_TOKEN=... npm start
 ```
+
+`claude setup-token` makes the token for a Claude plan. It lasts a year. An `ANTHROPIC_API_KEY` from the Claude Console works in its place, and is used first when both are set.
+
+A plan has usage limits, shared with everything else that signs in to it. When a limit is reached, or Claude refuses the sign-in, the worker stops taking reviews until the limit resets, and extensions wait in the queue.
 
 | Setting | Default | What it is |
 | --- | --- | --- |
@@ -73,7 +77,7 @@ EXTENSION_REVIEWER_KEY=... ANTHROPIC_API_KEY=... npm start
 | `REVIEW_AUTHOR_BUDGET_USD` | `8` | The most it spends on one author in a day |
 | `REVIEW_LEDGER` | `spending.json` | Where it writes down what it spent |
 
-A usual review costs $0.10 to $0.40. A library close to 1 MB can cost several dollars.
+A usual review costs $0.10 to $0.40 at API prices, and the budgets count in those prices on a plan too. A library close to 1 MB can cost several dollars.
 
 Run the worker as its own system user that cannot read the API's `data` folder or its `.env`. It reads code written by strangers. It gives Claude no tools, but it does not need any access to the API's files either.
 
