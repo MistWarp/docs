@@ -18,7 +18,7 @@ Saving the project does not change a stable release. Publish another stable rele
 
 Open **My Stuff**, choose **Manage and analytics**, then open **Preview links**. A preview link lasts for 24 hours and lets anyone with the link play the current private draft.
 
-Preview links do not publish the project or add it to Explore.
+Preview links do not publish the project or list it on the Projects page.
 
 ## Bug reports, suggestions, and diagnostics
 

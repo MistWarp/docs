@@ -2,7 +2,7 @@
 title: Discovery and spaces
 ---
 
-The Explore page finds projects by title, creator, and tag. It has four sort modes:
+The **Projects** page finds projects by title, creator, and tag. It has four sort modes:
 
 - **Trending** ranks projects by views from the past seven days.
 - **Recent** shows newly shared projects first.
@@ -24,7 +24,7 @@ You can also pick what AI helped with. Change your answer in the project page's 
 
 A remix gets its own answer. If the original is labelled as using AI, the remix's **Details** tab says so.
 
-To see less AI, choose **Hide AI-made**, **Hide all AI** or **Only "no AI"** under **AI use** on Explore, or next to the sort buttons in search. Your browser remembers the choice and also uses it on the home page and for project suggestions. Projects whose creator hasn't answered stay visible unless you choose **Only "no AI"**.
+To see less AI, choose **Hide AI-made**, **Hide all AI** or **Only "no AI"** under **AI use** on the Projects page, or next to the sort buttons in search. Your browser remembers the choice and also uses it on the home page and for project suggestions. Projects whose creator hasn't answered stay visible unless you choose **Only "no AI"**.
 
 You can [report a project](/community/safety-and-account-controls#unlabelled-ai) that uses AI without saying so.
 
@@ -36,7 +36,7 @@ MistWarp looks at each uploaded project file to see how it was built:
 - **JavaScript**: much of it runs on JavaScript stored in the project, or on iframe or eval blocks.
 - **Blocks**: everything else, including projects MistWarp isn't sure about.
 
-Choose one under **Built with** on Explore, or next to the sort buttons in search. If you choose **Blocks**, your browser remembers it and also uses it on the home page and for project suggestions.
+Choose one under **Built with** on the Projects page, or next to the sort buttons in search. If you choose **Blocks**, your browser remembers it and also uses it on the home page and for project suggestions.
 
 Projects made with code tools or JavaScript say so on the **Details** tab. This isn't an AI label and doesn't affect ranking. MistWarp checks again each time the creator saves, so the answer can change.
 
