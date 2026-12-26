@@ -27,19 +27,33 @@ As a user, prefer sandboxed unless the extension specifically needs unsandboxed 
 
 Custom extensions in a project start by themselves, in the sandbox. There is no prompt, and they cannot reach your account or your other projects.
 
-Some things only work with full access to the page, so they start turned off in the editor:
+Some things only work with access to the whole page:
 
 - raw JavaScript blocks from [Patching](/extensions/patching)
 - extensions that run code you type into a block, such as EvalPlus
 - custom extensions that refuse to run in the sandbox
 
-A notice lists what is off, with a **Turn on** button for each. You can close the notice and keep working. The project keeps those blocks when you save.
+These start by themselves too. MistWarp opens the project in a locked copy of the editor, below the menu bar. Code in the project can change anything inside that copy, but it cannot reach your account, your saved projects, your backups or your settings. If it wants to do something on Rotur, MistWarp asks you first.
+
+You edit, save and undo as usual. A few things work differently in a project like this:
+
+- It takes a little longer to open.
+- The camera, microphone, location and reading the clipboard do not work, so you cannot record sounds.
+- The backpack is empty.
+- Data that extensions store in the browser is gone when you close the project.
+- Code mode changes that are not applied are lost when you close the project.
+- To open another project file, use the **File** menu instead of dropping it on the editor.
+- During a [live session](/editor/collaboration), these parts are off. They run again when you leave.
+
+If the project closes its own editor, choose **Open again**. It opens the last saved or backed up version.
+
+In the MistWarp desktop app and in class accounts, these parts start turned off. A notice lists them, with a **Turn on** button for each.
 
 :::warning
-Code with full access could change or delete your projects. Only turn something on if you trust whoever made it.
+**Turn on** gives code full access, so it could change or delete your projects. Only use it if you trust whoever made the project.
 :::
 
-What you turn on stays on until you open another project. On a project's page everything runs, because the player is kept apart from your account.
+On a project's page everything runs, because the player is kept apart from your account.
 
 ## After loading
 
