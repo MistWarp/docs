@@ -80,6 +80,22 @@ Project, release and report-evidence snapshots are served from the local copy wh
 - The body is a raw binary string. Code handling it must not assert it as `byte[]`, which would base64-decode it.
 - R2 answering 404 is a real 404, and so is a missing local copy when R2 isn't configured. Any other failure, such as a refused credential or an R2 outage, answers 502 `project snapshot unavailable` rather than saying the project has no snapshot. So does an empty body, or one over 20 MiB.
 
+## Player sound copies
+
+Large WAV sounds can have a smaller Ogg Opus copy that is used only where a project is played, on project pages and in embeds. The editor, remixes and downloads always use the original sound, and nothing in a project's files or history changes.
+
+A copy is an ordinary content-addressed asset (`assets/<md5>.ogg`), and `data/player-sounds.json` lists which sound each one belongs to. Project responses include `playerSounds`, an object from the WAV's MD5 to its copy's MD5, when the project has any. A copy that is still waiting to reach R2 is left out. The player asks for the copy first and falls back to the WAV when it can't be fetched.
+
+Copies aren't in `data/assets-index.json` and don't count towards anyone's storage. When a WAV is permanently deleted, its copy goes with it unless a project uses that same file as a sound of its own.
+
+The admin routes manage them:
+
+| Route | Purpose |
+| --- | --- |
+| `GET /v1/admin/player-sounds` | `enabled`, the number of `copies`, and `waiting`: WAVs of 100 KiB or more without a copy, largest first, as `source` and `bytes` |
+| `POST /v1/admin/player-sounds` | Multipart `source` (the WAV's MD5) and `sound` (the Ogg file). Refuses unknown sounds, files that aren't Ogg and copies that aren't smaller |
+| `PATCH /v1/admin/player-sounds` | `{enabled: false}` stops sending the list, so every player goes back to the originals. `{enabled: true}` turns it on again |
+
 ## Storage limits
 
 MistWarp has no total storage limit of its own for Rotur accounts. Their projects, assets and backpack items count against the person's one Rotur storage allowance, which their Rotur plan sets and which they share with Rotur's other apps. The Rotur API keeps the count in its storage ledger, under three objects for MistWarp:
