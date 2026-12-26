@@ -93,7 +93,7 @@ The admin routes manage them:
 | Route | Purpose |
 | --- | --- |
 | `GET /v1/admin/player-sounds` | `enabled`, the number of `copies`, and `waiting`: WAVs of 100 KiB or more without a copy, largest first, as `source` and `bytes` |
-| `POST /v1/admin/player-sounds` | Multipart `source` (the WAV's MD5) and `sound` (the Ogg file). Refuses unknown sounds, files that aren't Ogg and copies that aren't smaller |
+| `POST /v1/admin/player-sounds` | Multipart `source` (the WAV's MD5) and `sound` (the Ogg file). Refuses unknown sounds, files that aren't Ogg and copies that aren't smaller. Sending another copy for the same sound replaces the old one and deletes its file |
 | `PATCH /v1/admin/player-sounds` | `{enabled: false}` stops sending the list, so every player goes back to the originals. `{enabled: true}` turns it on again |
 
 ## Storage limits
