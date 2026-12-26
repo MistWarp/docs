@@ -41,13 +41,13 @@ Patching blocks only work when the compiler is turned on. The block bodies are s
 ## Security and stability risk
 
 :::warning
-Patching runs whatever JavaScript you put in the block with the same access as the rest of the page. Treat it the same way you would treat any code you paste from the internet.
+Patching runs whatever JavaScript you put in the block with full access to the project and the editor around it. Treat it the same way you would treat any code you paste from the internet.
 
-When you open a project that already has these blocks, they stay off in the editor until you press **Turn on** in the notice. See [Custom Extensions](/extensions/custom-extension#opening-projects-that-use-custom-extensions).
+When you open a project with these blocks, MistWarp keeps it in a locked copy of the editor, away from your account and your other projects. See [Custom Extensions](/extensions/custom-extension#opening-projects-that-use-custom-extensions).
 :::
 
 - Only use code you understand. A patching block can read and change anything the project can, including making network requests.
-- Never load a shared project that uses patching blocks unless you trust the author, for the same reason.
+- A shared project that uses patching blocks can show you anything inside the editor area, so do not type passwords there.
 - Because the code is injected into compiled output, a syntax error or a runtime exception can break the whole compiled thread, not just that one block.
 - The expression forms (`js` reporter and boolean) should be a single expression. The command form takes statements.
 
