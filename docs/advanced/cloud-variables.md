@@ -43,7 +43,7 @@ A packaged copy connects to one server, chosen when you package it, wherever you
 
 **Packaging on the packager's own page.** Copies share values with each other but not with the project page, because a project file does not say which page it belongs to. Package from the editor to share with the page. Files made in MistWarp and files packaged there for the first time use MistWarp's server. Projects loaded from Scratch stay on TurboWarp's.
 
-The packager remembers in your browser what you have packaged. If you packaged a project at the packager's old address or in another browser, it counts as new. To keep sharing values with those earlier copies, choose **Use TurboWarp's server** under **Cloud Variables**, and enter the same project ID if you had changed it.
+The packager remembers in your browser what you have packaged. If you packaged a project at the packager's old address or in another browser, it counts as new. To keep sharing values with those earlier copies, load a file with the same name as before, because the project ID comes from the name, then choose **Use TurboWarp's server** under **Cloud Variables**. If you had set your own project ID, enter that one again.
 
 Copies you have already handed out never change. Settings you saved or exported with a project ID keep it.
 
