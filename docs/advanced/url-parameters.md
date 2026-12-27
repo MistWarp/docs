@@ -57,7 +57,7 @@ https://mistwarp.org/?project_url=https://example.com/project.sb3
 | Parameter | Value | What it does |
 |-----------|-------|--------------|
 | `username` | string | Sets the value returned by the `username` block and used by [cloud variables](/advanced/cloud-variables). A username set this way is not saved. |
-| `cloud_host` | `wss://...` URL | Points [cloud variables](/advanced/cloud-variables#cloud-host) at a different server. By default it [depends on the project](/advanced/cloud-variables#servers). |
+| `cloud_host` | `wss://...` URL | Points [cloud variables](/advanced/cloud-variables#cloud-host) at a different server. The default is `wss://clouddata.turbowarp.org`. |
 
 ## Collaboration
 

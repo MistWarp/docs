@@ -35,10 +35,11 @@ Some things only work with access to the whole page:
 
 These start by themselves too. MistWarp opens the project in a locked copy of the editor, below the menu bar. Code in the project can change anything inside that copy, but it cannot reach your account, your saved projects, your backups or your settings. If it wants to do something on Rotur, MistWarp asks you first.
 
+MistWarp also asks before a project uses your camera, microphone or location. The project gets nothing until you choose **Allow**. If you say no twice, it cannot ask again until you open the project again. Reading the clipboard does not ask.
+
 You edit, save and undo as usual. A few things work differently in a project like this:
 
 - It takes a little longer to open.
-- The camera, microphone, location and reading the clipboard do not work, so you cannot record sounds.
 - The backpack is empty.
 - Data that extensions store in the browser is gone when you close the project.
 - Code mode changes that are not applied are lost when you close the project.
