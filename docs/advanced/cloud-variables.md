@@ -69,7 +69,7 @@ Because only numbers are allowed, projects that need lists, text, or structured 
 
 ## For bot and library developers {#advanced}
 
-The cloud protocol is the [same as Scratch's](https://github.com/TurboWarp/cloud-server/blob/master/doc/protocol.md), so you can write your own client or bot. Both servers speak it, and the code of [MistWarp's server](https://github.com/MistWarp/cloud-server) is public. They are free services run by volunteers, so a few rules keep them usable for everyone:
+The cloud protocol is the [same as Scratch's](https://github.com/TurboWarp/cloud-server/blob/master/doc/protocol.md), so you can write your own client or bot. Both servers speak it, and the code of [MistWarp's server](https://github.com/MistWarp/cloud-server) is public. They are free services, so a few rules keep them usable for everyone:
 
 - **Send a `User-Agent`** with contact information (a profile link, email, or issue tracker) and, if applicable, your library name and version. Browser clients cannot set this, which is fine because the browser sends an `Origin` header instead. Do not pretend to be a browser.
 - **Use string project IDs.** IDs are not limited to numbers. For a project that does not live on a public site, use something identifiable like `example.com/my-project`.
