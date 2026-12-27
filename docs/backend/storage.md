@@ -43,9 +43,37 @@ Before extraction, the API rejects archives with unsafe paths, duplicate entries
 
 Project JSON, history archives, and assets are staged on local disk before the upload request returns. The API serves those files locally until the project has been inactive for seven days. Every edit restarts that window, including saves with unchanged content. Shared files wait until every project referencing them has been inactive for seven days. The background loop checks every five minutes, uploads eligible files to R2, and removes each local copy only after a successful upload. Failed uploads stay local for retry. Existing local copies recorded in the R2 storage index are also removed after inactivity without uploading them again. With R2 disabled, files stay local. Git carries every save. `data/assets-index.json` tracks known assets so duplicates are never re-uploaded.
 
-The first editor save uploads a compact MWP archive containing the Git repository without a duplicate worktree. Later saves compare the local HEAD with the server HEAD and send only new Git objects plus updated refs. The API stores those archives as content-addressed layers, so remixes share their parent's history instead of copying it. It compacts a chain after eight layers. If the user saves without making a commit, the editor sends a full archive with the worktree so uncommitted changes are not lost.
+The first editor save uploads a compact MWP archive containing the Git repository without a duplicate worktree. Later saves compare the local HEAD with the server HEAD and send only new Git objects plus updated refs. The API combines each save with the stored history and keeps the result as one content-addressed archive. A remix gets its own archive with its parent's commits in it. If the user saves without making a commit, the editor sends a full archive with the worktree so uncommitted changes are not lost.
 
 For a delta whose `baseHead` still matches the stored head, the API removes loose Git objects already present in the materialized base before storing the new layer. It retains the delta manifest and refs, verifies the combined archive, and stitches only the new commits and graph nodes ahead of `baseHead` onto the inherited metadata. A final locked head comparison rejects concurrent history changes before project metadata is saved.
+
+### Sounds and costumes in history
+
+A project's sounds and costumes are already stored once under `assets/`. A history archive holds them again, as Git objects and as files in an uncommitted worktree. With `HISTORY_ASSET_REFERENCES=true`, new archives leave those copies out and point at the stored asset instead.
+
+- The archive is stored as `project-workspaces/<sha256>.assets.mwp`, where a full archive ends in `.mwp`. It is the same ZIP without the matching files, plus `.git/mistwarp-assets.json`, which lists for each one the `asset`, its Git blob ID (`oid`), its `size`, whether the Git `object` was left out, and the worktree `paths` that were.
+- A file is only left out when the stored asset has the same size and gives the same Git blob ID. An MD5 match alone is not enough. Files under 512 bytes stay in the archive. The blob IDs of checked assets are kept in the `asset_blobs` collection.
+- Anything that reads a history (downloads, commit views, saves, remixes, pull requests and Git pushes) gets the full archive. The server rebuilds it from the stored assets, checks every file's size and Git blob ID, and keeps the result in the inspection cache. Commit IDs and file contents are identical, though the ZIP's own bytes may differ. If an asset is missing or wrong, the read fails rather than return a broken history.
+- The project record lists the files its history needs in `historyAssets`. `historyBytes` is the size of the stored archive, `fullHistoryBytes` is what the full archive takes, and `historyAssetBytes` is the size of the files only the history still uses, up to the space that leaving them out saved.
+- Histories that store whole `project.sb3` files keep them as they are. An archive that can't be packed is stored in full.
+
+The setting only affects writing. Archives of both kinds are always readable, and an existing history changes only when its project is next saved.
+
+Versions of the API from before 3.1.0 can't read `.assets.mwp` archives. Before going back to one, turn the setting off, stop the API and run:
+
+```sh
+./main history-expand
+```
+
+It turns every stored history back into a full archive, in projects and in the trash, and exits with an error if any could not be restored. It can be run again.
+
+### Deleting unused assets
+
+An asset is deleted only when nothing needs it. One check covers every deletion, and it looks at all projects, the trash, the history of both, report evidence and releases. It runs when a project is permanently deleted, when report evidence is cleared, and when a save or branch change drops a file from a history.
+
+- If any of those records can't be read, nothing is deleted. The files wait in `data/unfinished-asset-cleanup.json` and are checked again at the next deletion.
+- Files that a save, remix or merge in progress uses are held until it finishes, and a save waits for a deletion of the same file.
+- Releases list their files in `assets`. Older ones are read once and then remember them.
 
 ### Generated history
 
@@ -103,7 +131,7 @@ MistWarp has no total storage limit of its own for Rotur accounts. Their project
 | Object | Counts |
 | --- | --- |
 | `projects` | `project.json` snapshots, including the ones releases keep, and history archives |
-| `assets` | Costumes and sounds |
+| `assets` | Costumes and sounds, including ones only a [history](#sounds-and-costumes-in-history) still uses. Those never count for more than leaving them out of the archives saved |
 | `backpack` | Backpack item bodies |
 
 Projects in the trash count until they're permanently deleted. Each blob counts once per person, however many of their projects use it: a costume in ten of their projects counts once, and so does a remix's `project.json` until the remix is first saved. Counting is per person: two people using the same asset each count it, though it's stored once. Thumbnails, share cards and backpack previews don't count.
@@ -124,7 +152,7 @@ Without `ROTUR_SERVICE_SECRET`, or with a `ROTUR_LOCAL_API_URL` that isn't a loo
 
 ### Classroom students
 
-Classroom students aren't Rotur accounts, so they stay outside the ledger. Their class's plan gives them storage, shared by every student in the plan's classes: 1 GiB on the free plan, 25 GiB on Classroom and 250 GiB on School. An admin can set another amount on a paid plan, but not on the free one. A student's count includes their backpack, and each of their projects counts its assets, compressed `project.json` and history archive, even when an asset is shared with another project, and assets uploaded ahead of a save count as pending for up to 7 days.
+Classroom students aren't Rotur accounts, so they stay outside the ledger. Their class's plan gives them storage, shared by every student in the plan's classes: 1 GiB on the free plan, 25 GiB on Classroom and 250 GiB on School. An admin can set another amount on a paid plan, but not on the free one. A student's count includes their backpack, and each of their projects counts its assets, compressed `project.json`, history archive and the files only its history uses, even when an asset is shared with another project, and assets uploaded ahead of a save count as pending for up to 7 days.
 
 ### Quota
 
@@ -138,7 +166,7 @@ Classroom students aren't Rotur accounts, so they stay outside the ledger. Their
 | `pending` | Bytes uploaded ahead of a save. Always 0 for Rotur accounts. When Rotur answered, their holds are part of `mistwarp` |
 | `mistwarp` | MistWarp's part of `used`: what the ledger counts plus what it holds. When Rotur can't say, MistWarp's own measure of what's stored, without holds |
 | `backpack` | The bytes held in the backpack |
-| `largest` | The five largest projects, trashed ones included, as `id`, `title`, `bytes` and `trashed`. Each project's `bytes` includes every asset it uses, so a shared asset shows in each |
+| `largest` | The five largest projects, trashed ones included, as `id`, `title`, `bytes` and `trashed`. Each project's `bytes` includes every asset it or its history uses, so a shared asset shows in each |
 | `membershipUrl` | Where to get more Rotur storage |
 
 

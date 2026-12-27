@@ -11,6 +11,7 @@ The server loads `.env` from the directory it runs in. A value is looked up in t
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | PORT | 5627 | Listen port |
+| HISTORY_ASSET_REFERENCES | | `true` stores sounds and costumes in new history archives [once, as references](/backend/storage#sounds-and-costumes-in-history) |
 | HISTORY_MIGRATION_WORKERS | 4 | Concurrent background workers used to backfill missing project histories (clamped to 1-8) |
 | APP_URL | https://api.mistwarp.org | Public URL of this API |
 | ROTUR_BASE | https://api.rotur.dev | The public Rotur API, for sign-in, profiles, plans, notifications and the apps API |
