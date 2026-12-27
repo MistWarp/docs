@@ -10,7 +10,7 @@ How to write an extension, step by step, is in [writing extensions in the editor
 
 - Right-click **Extensions** and choose **New extension** to create one. The form opens as a tab.
 - **Add extension** opens the extension window.
-- Drag a `.js` file from your computer onto **Extensions**. It always loads sandboxed. To run it without the sandbox, choose **Run unsandboxed** from the tab's **More actions** menu; a prompt shows the file name and the start of its code before you allow it.
+- Drag a `.js` file from your computer onto **Extensions**.
 
 **Project**, **Show Extensions in Code Mode** (`Ctrl+Shift+E`) switches to Code mode and opens the folder.
 
@@ -34,7 +34,7 @@ To step through extension code, put a `debugger;` statement where you want to st
 
 ## Other actions
 
-The **More actions** menu of an extension tab has **Reload**, **Convert to embedded** (for extensions loaded from a URL), **Download .js**, **Run unsandboxed**, **Extension docs** and **Remove from project...**. Drag an extension row in the explorer to reorder the palette.
+The **More actions** menu of an extension tab has **Reload**, **Convert to embedded** (for extensions loaded from a URL), **Download .js**, **Extension docs** and **Remove from project...**. Drag an extension row in the explorer to reorder the palette.
 
 Extension code, new extensions, drops and removal are locked during a [collaboration](/editor/collaboration) session. Loading and reordering extensions still works.
 

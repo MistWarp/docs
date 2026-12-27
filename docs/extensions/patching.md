@@ -43,7 +43,7 @@ Patching blocks only work when the compiler is turned on. The block bodies are s
 :::warning
 Patching runs whatever JavaScript you put in the block with full access to the project and the editor around it. Treat it the same way you would treat any code you paste from the internet.
 
-When you open a project with these blocks, MistWarp keeps it in a locked copy of the editor, away from your account and your other projects. See [Custom Extensions](/extensions/custom-extension#opening-projects-that-use-custom-extensions).
+When you open a project with these blocks, MistWarp keeps it away from your account and your other projects. See [Custom Extensions](/extensions/custom-extension#what-a-custom-extension-can-do).
 :::
 
 - Only use code you understand. A patching block can read and change anything the project can, including making network requests.

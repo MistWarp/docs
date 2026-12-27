@@ -43,18 +43,11 @@ On the extension's page you can also:
 
 Code that was published stays online after you delete an extension or take back a version, so projects that use it keep working. Do not put anything secret in it.
 
-## Hosting a sandboxed extension
+## Hosting it yourself
 
-A [sandboxed extension](/building-extensions/sandbox) can be hosted anywhere that serves static files over HTTPS. [GitHub Pages](https://pages.github.com/) is a common choice. Note that GitHub's `raw.githubusercontent.com` links do **not** work as extension URLs; use GitHub Pages (or another static host) instead.
+An extension can be hosted anywhere that serves static files over HTTPS. [GitHub Pages](https://pages.github.com/) is a common choice. Note that GitHub's `raw.githubusercontent.com` links do **not** work as extension URLs; use GitHub Pages (or another static host) instead.
 
-Once it is at a public HTTPS URL, load it in the editor with **Add Extension**, **Load from link or file**, and the URL, or auto-load it with `?extension=<url>`.
-
-## Hosting an unsandboxed extension
-
-An [unsandboxed extension](/building-extensions/unsandboxed) only runs unsandboxed automatically from a trusted origin (see the trusted prefixes on the [unsandboxed page](/building-extensions/unsandboxed)). Since you do not control those gallery domains, the practical options are:
-
-- **Host it yourself and let users opt in.** Serve it at any public HTTPS URL as above. When someone loads that URL, MistWarp loads it sandboxed unless they explicitly choose to trust it, so document that step for your users.
-- **Publish it on MistWarp**, as described above. Published extensions run unsandboxed automatically.
+Once it is at a public HTTPS URL, load it in the editor with **Add Extension**, **Load from link or file**, and the URL, or auto-load it with `?extension=<url>`. It runs [unsandboxed](/building-extensions/unsandboxed), and people who use it have nothing to approve.
 
 ## Next steps
 

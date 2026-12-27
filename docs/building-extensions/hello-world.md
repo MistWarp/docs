@@ -30,7 +30,7 @@ class HelloWorld {
 Scratch.extensions.register(new HelloWorld());
 ```
 
-Load it in the editor: "Add Extension", scroll to the bottom, "Custom Extension", then enter the URL of your local server (or paste the code / pick the file). For now **do not** check "Run extension without sandbox".
+Load it in the editor: "Add Extension", scroll to the bottom, "Custom Extension", then enter the URL of your local server (or paste the code / pick the file).
 
 After a moment an extension named "It works!" appears in the palette. If it does not, open the developer console and look for errors. The usual causes are a JavaScript syntax error, a runtime error (both show in the console), or an ad blocker blocking requests to localhost.
 

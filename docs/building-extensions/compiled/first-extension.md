@@ -103,7 +103,7 @@ That is the complete extension.
 
 ## Testing it
 
-1. Load it unsandboxed in the editor (from `http://localhost:8000/` or with the "run without sandbox" option; see [Unsandboxed extensions](/building-extensions/unsandboxed)).
+1. Load it in the editor from a file, from `http://localhost:8000/`, or by pasting its code.
 2. Use `square of (5)` and confirm it reports `25`.
 3. Feed it inputs of different kinds: a literal, a variable, and a nested reporter like `square of ((3 + 2))`. All should work, because `cast.toNumber` compiles whatever expression the input produces.
 4. Check the fallback: put a `square of` reporter on the stage as a monitor (click its checkbox). Monitors run uncompiled, so this exercises the `square(args)` method. The value should match.

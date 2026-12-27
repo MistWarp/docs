@@ -4,22 +4,21 @@ title: Unsandboxed extensions
 
 # Unsandboxed extensions
 
-Unsandboxed extensions run as plain `<script>` tags in the main page instead of in a sandbox. That gives them access to MistWarp's internals, and a matching set of responsibilities.
+Unsandboxed extensions run as plain `<script>` tags in the same page as the editor and the project. That gives them access to MistWarp's internals, and a matching set of responsibilities.
 
 ## When an extension runs unsandboxed
 
-MistWarp decides how to load each extension:
+Every extension in the MistWarp editor runs unsandboxed: one you load from a URL, a file or pasted code, one you write in [Code mode](/building-extensions/in-editor), and any that a project came with. There is nothing to turn on.
 
-- **Loaded from a file or pasted code**: the custom-extension dialog has a "Run extension without sandbox" checkbox. You choose.
-- **Loaded from a URL**: it runs unsandboxed automatically only if the URL begins with one of these trusted prefixes exactly:
-  - `https://api.mistwarp.org/v1/extensions/`, for [published extensions](/building-extensions/share)
-  - `https://extensions.mistium.com/featured/`
-  - `https://extensions.turbowarp.org/`
-  - `http://localhost:8000/`
+MistWarp keeps the project apart from your account, so the extension can change anything in the project and its editor, but it cannot reach your account or your other projects. These trusted addresses, and [published extensions](/building-extensions/share), were checked first and open without that extra step:
 
-  Any other URL loads sandboxed. If your extension then fails because it needs the page, MistWarp opens the whole project in a [locked copy of the editor](/extensions/custom-extension#opening-projects-that-use-custom-extensions) and runs it unsandboxed there. There is no way to force an arbitrary URL to load unsandboxed, on purpose, to protect users from malicious extensions.
+- `https://extensions.mistium.com/featured/`
+- `https://extensions.turbowarp.org/`
+- `http://localhost:8000/`, for your own [local server](/building-extensions/better-development-server)
 
-During development you serve your extension from `http://localhost:8000/`. Point your [local server](/building-extensions/introduction) at port 8000. It must be `localhost` on port `8000` exactly; `127.0.0.1` and `0.0.0.0` will not be treated as trusted.
+Projects also run extensions unsandboxed on their project pages, and when you [package](/packager/overview) them.
+
+In the MistWarp desktop app, only extensions from the addresses above, from files and from pasted code run unsandboxed by themselves. Other addresses run in [a sandbox](/building-extensions/sandbox). Class accounts cannot use custom extensions.
 
 ## The template
 
@@ -39,7 +38,7 @@ The syntax is almost identical to a sandboxed extension, wrapped in an [immediat
 
 The IIFE keeps unsandboxed extensions from clobbering each other. Because they all share one page, two extensions that both declare a global `vm` or `helper` would collide. Wrapping everything in a function with `'use strict'` keeps your variables private and gives each extension its own copy of `Scratch`.
 
-**Every** variable, function, and class your extension defines must live inside the IIFE. This template is also backward compatible: as long as it does not use any unsandboxed-only feature, the same code still works when loaded sandboxed.
+**Every** variable, function, and class your extension defines must live inside the IIFE. This template is also backward compatible: as long as it does not use any unsandboxed-only feature, the same code still works in editors that load it sandboxed.
 
 Here is a complete unsandboxed hello world ([download](/example-extensions/unsandboxed/hello-world-unsandboxed.js)):
 
@@ -69,7 +68,7 @@ Here is a complete unsandboxed hello world ([download](/example-extensions/unsan
 })(Scratch);
 ```
 
-Serve it at `http://localhost:8000/hello-world-unsandboxed.js` and load that exact URL. Put its block inside a `repeat (30)` that adds it to a list; it runs instantly, where the sandboxed version would take at least a second.
+Load it as a file, or serve it from your computer and load its URL. Put its block inside a `repeat (30)` that adds it to a list; it runs instantly, where the sandboxed version would take at least a second.
 
 ## New responsibilities
 

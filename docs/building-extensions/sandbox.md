@@ -4,11 +4,11 @@ title: What the sandbox is
 
 # What the sandbox is
 
-There are two kinds of custom extension: **sandboxed** and **unsandboxed**. Everything so far has been sandboxed. This page explains what that means and why you will usually want the other kind.
+Custom extensions can run **sandboxed** or **unsandboxed**. The MistWarp editor runs every extension [unsandboxed](/building-extensions/unsandboxed), so you rarely need to think about it. This page explains the difference for the places that still use the sandbox: the MistWarp desktop app and other editors such as TurboWarp.
 
 ## The sandbox
 
-In MistWarp, the sandbox is an `<iframe>`. A sandboxed extension runs in a cross-origin iframe that cannot reach the main page where the editor and VM live. It is isolated in its own world.
+The sandbox is an `<iframe>`. A sandboxed extension runs in a cross-origin iframe that cannot reach the page where the editor and VM live. It is isolated in its own world.
 
 That isolation means a sandboxed extension:
 
@@ -39,14 +39,16 @@ An unsandboxed extension does not run in an iframe. It runs in the same page as 
 
 And, crucially, running one of its blocks is instantaneous. There is no forced one-frame delay.
 
-The trade-off is trust and responsibility: because unsandboxed code can do anything the page can do, MistWarp only runs it unsandboxed under specific conditions, and you take on some extra rules. That is the subject of the [next page](/building-extensions/unsandboxed).
+The trade-off is responsibility: unsandboxed code can do anything in the project, so you take on some extra rules. MistWarp keeps the whole project apart from the signed-in account, so nobody has to decide whether to trust it. That is the subject of the [next page](/building-extensions/unsandboxed).
 
 ## Exercises
 
-1. Load a sandboxed extension (as you have been) with a `COMMAND` block that does nothing. In an empty project, put it inside `repeat (10)` four times over. Notice the loop takes more than a second even though the blocks do nothing.
+These need the MistWarp desktop app. Serve the extension from your computer on a port other than 8000 and load it by its URL, so that it runs in the sandbox.
+
+1. Load a sandboxed extension with a `COMMAND` block that does nothing. In an empty project, put it inside `repeat (10)` four times over. Notice the loop takes more than a second even though the blocks do nothing.
 2. Replace those blocks with `set my variable to 0`. The loop now finishes instantly. That is how unsandboxed extension blocks behave.
 3. Inside a sandboxed extension, `console.log(window.origin)`. Compare it with `window.origin` typed into the console on the main page. They differ, because the sandbox is a separate origin.
 
 ## Next steps
 
-Unsandboxed extensions are clearly better for most uses, so [let's write one](/building-extensions/unsandboxed).
+Now [let's write an unsandboxed extension](/building-extensions/unsandboxed).

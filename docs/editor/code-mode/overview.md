@@ -34,7 +34,7 @@ Right-click a row for its actions:
 
 With the tree focused, the arrow keys move the selection, `Enter` opens, `F2` renames and `Delete` deletes.
 
-Drag files from your computer onto the tree to add them: images onto a sprite or its Costumes become costumes, audio onto Sounds becomes sounds, a `.sprite3` or an image onto the root adds a sprite, and a `.js` file onto Extensions loads it sandboxed. Drag a costume or sound onto another sprite to copy it, or within its folder to reorder it. Drag a sprite onto another sprite to reorder the sprites.
+Drag files from your computer onto the tree to add them: images onto a sprite or its Costumes become costumes, audio onto Sounds becomes sounds, a `.sprite3` or an image onto the root adds a sprite, and a `.js` file onto Extensions loads it. Drag a costume or sound onto another sprite to copy it, or within its folder to reorder it. Drag a sprite onto another sprite to reorder the sprites.
 
 ### Several files in one sprite
 

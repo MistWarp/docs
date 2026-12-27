@@ -9,18 +9,18 @@ The Python HTTP server from the [introduction](/building-extensions/introduction
 ## The two problems
 
 1. **Caching.** `python3 -m http.server` sets cache headers that make the browser hold on to your old file. After you edit the extension you often have to hard-reload (reload ignoring cache) to see the change.
-2. **The sandbox.** Anything not served from a trusted origin loads [sandboxed](/building-extensions/sandbox), which forces a one-frame delay per block. That is fine while you are learning, but it hides how your blocks will really behave once shipped.
+2. **The port.** `http://localhost:8000/` is one of the addresses MistWarp [trusts](/building-extensions/unsandboxed#when-an-extension-runs-unsandboxed), so the editor opens an extension from there faster than one from any other port.
 
-## Serve on port 8000 to develop unsandboxed
+## Serve on port 8000
 
-`http://localhost:8000/` is one of the origins MistWarp trusts, so an extension served from there loads [unsandboxed](/building-extensions/unsandboxed) automatically, with no per-load prompt. Point your static server at port 8000 and load the file directly:
+Point your static server at port 8000 and load the file directly:
 
 ```bash
 cd path/to/your/extensions
 python3 -m http.server 8000
 ```
 
-Then load `http://localhost:8000/your-extension.js` (or auto-load it with `?extension=http://localhost:8000/your-extension.js`). It must be `localhost` on port `8000` exactly; `127.0.0.1` and `0.0.0.0` are not trusted.
+Then load `http://localhost:8000/your-extension.js` (or auto-load it with `?extension=http://localhost:8000/your-extension.js`). It must be `localhost` on port `8000` exactly; `127.0.0.1` and `0.0.0.0` are not trusted. An extension from there runs next to your account, so only serve code you trust on that port.
 
 Give the extension an ID that includes your name, like `yournamefetch`, so it does not clash with anyone else's extension ID.
 

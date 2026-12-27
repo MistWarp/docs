@@ -38,7 +38,7 @@ Once connected, the window lists everyone in the room. Each person shows their a
 
 **Copy Room URL to Share** copies the invite link, and **Leave Room** disconnects you.
 
-Projects that run their own code, such as JavaScript blocks or unsandboxed extensions, work in a session too. The code runs for everyone, each in a locked copy of the editor that cannot reach their account or their other projects. If someone adds code like this during a session, the project opens again in the locked copy for each person. See [Opening projects that use custom extensions](/extensions/custom-extension#opening-projects-that-use-custom-extensions).
+Projects that run their own code, such as JavaScript blocks or custom extensions, work in a session too. The code runs for everyone, but it cannot reach their account or their other projects. If someone adds code like this during a session, the project may open again for each person. See [what a custom extension can do](/extensions/custom-extension#what-a-custom-extension-can-do).
 
 ## Host controls and privacy
 

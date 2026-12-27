@@ -29,7 +29,7 @@ Because the JavaScript is spliced into the compiled output, these blocks only wo
 
 ## Writing your own blocks in JavaScript
 
-If you need more than an inline expression (to call a web API, use a browser feature, or add reusable blocks of your own), write an **unsandboxed extension**. Unsandboxed extensions run in the same context as the editor and have full access to the VM, the renderer, and normal browser APIs like `fetch` and `localStorage`.
+If you need more than an inline expression (to call a web API, use a browser feature, or add reusable blocks of your own), write an **unsandboxed extension**. The MistWarp editor runs every extension this way, with full access to the VM, the renderer, and normal browser APIs like `fetch` and `localStorage`.
 
 This is a real programming task, not a block. The full guide is in [Building Extensions](/building-extensions/introduction), and the specifics of the unsandboxed environment are in [Unsandboxed Extensions](/building-extensions/unsandboxed). You can load an extension from a URL with the [`extension` URL parameter](/advanced/url-parameters#extension):
 
@@ -38,7 +38,7 @@ https://mistwarp.org/?extension=https://example.com/extension.js
 ```
 
 :::warning
-Unsandboxed extensions run with full access to the page. Only load extensions from sources you trust. A malicious extension can do anything your browser can do.
+An extension can change anything in the project it is loaded into, and can send what it reads there to other sites. It cannot reach your account or your other projects. In the MistWarp desktop app, only turn on extensions from people you trust.
 :::
 
 ## Viewing the generated JavaScript

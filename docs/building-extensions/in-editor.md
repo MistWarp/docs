@@ -8,7 +8,7 @@ You can write, test, and fix an extension without leaving MistWarp. Extensions a
 
 1. Open **Project** in the menu bar and choose **New Extension**, or right-click **Extensions** in the Code mode explorer and choose **New extension**.
 2. Type a name. The ID is made from it; it can only contain letters and numbers, and blocks are saved with it, so choose it once.
-3. Pick **Blank** for a sandboxed extension with one reporter, or **Unsandboxed** for one that can reach the project, the stage, and the editor.
+3. Pick **Blank** for an extension with one reporter, or **Project and stage** for one that works with the project, the stage, and the editor.
 4. Click **Create**. The extension loads, its category appears in the block palette, and its code opens as a tab in Code mode.
 
 You can also paste code into **Add Extension**, **Load from link or file**, **Text**, and click **Open in editor** instead of **Load**.
@@ -54,7 +54,6 @@ Every extension in the project is listed under **Extensions** in the Code mode e
 - **Reload** it from its source
 - **Convert to embedded**, which copies the code of a URL extension into the project so you can edit it
 - **Download .js**
-- **Run unsandboxed**, for an extension you dropped in from a file
 - **Remove from project...**, which shows each sprite that uses its blocks and what happens to them before anything is deleted
 
 Drag an extension row in the explorer to move it up or down in the palette.
