@@ -24,10 +24,10 @@ The editor does not limit how many cloud variables a project has (Scratch stops 
 | --- | --- |
 | New projects made in MistWarp, and remixes of them | MistWarp's, `wss://cloud.mistwarp.org` |
 | Projects made in MistWarp before it had its own server | TurboWarp's, `wss://clouddata.turbowarp.org` |
-| Projects imported from a file, unless it is a Scratch project (`.sb3`) file exported from a project that uses MistWarp's server | TurboWarp's |
+| Projects imported from a file, unless the file was saved from a project that uses MistWarp's server | TurboWarp's |
 | Projects from Scratch | TurboWarp's |
 
-The choice is saved in the project. Opening and saving an older project does not move it, because its values would stay behind on the other server. MistWarp's own `.mwp` files, which **Save to your computer** makes, and git repositories leave the choice out, so a project opened from one uses TurboWarp's server. To keep the choice in a file, use **File > Export > Scratch project (.sb3)**.
+The choice is saved in the project. Opening and saving an older project does not move it, because its values would stay behind on the other server. Files you save or export keep it too, except `.mwp` files saved before MistWarp 3.61.1. Those files and git repositories leave the choice out, so a project opened from one uses TurboWarp's server.
 
 If the server can't be reached, MistWarp says so and keeps trying. It never switches to the other server.
 
