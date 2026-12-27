@@ -23,7 +23,25 @@ Published extensions appear on the site and in the editor for everyone. They run
 
 To release an update, choose **New version** on the extension's page. Version numbers only go up, and an older version stays available for projects that use it until they update. If you rename or remove blocks, people are warned before they update.
 
-You can send five extensions or updates a day. **Hide** takes an extension off the list without breaking projects that use it.
+You can send five extensions or updates a day.
+
+The extension's page has a **Try it** section, where anyone can drag its blocks into a workspace and run them without starting a project. People can switch to an older version there, and compare the code of two versions.
+
+### Managing your extensions
+
+**Your extensions** at [mistwarp.org/extensions](https://mistwarp.org/extensions?tab=mine) lists everything you sent. The menu with three dots, there and on each extension's page, has:
+
+- **Edit details** changes the description, tags and link at once. The name changes with your next version, because it is checked with the code.
+- **Hide from the store** takes it off the list. **Show in the store** puts it back.
+- **Delete** takes it out of the store for good, with its banner and votes. Nobody else can get its address.
+
+On the extension's page you can also:
+
+- Choose **Add a banner** to show your own picture instead of the puzzle piece. Use a PNG, JPG or WebP file. It is cropped to twice as wide as it is high, and works best at 1200 by 600 pixels. You can pick one when you publish, too.
+- Choose **Withdraw** next to a version that is still waiting to be checked.
+- Choose **Take back** next to a published version that has a problem. People get the version before it, and the next one needs a higher number. The only published version cannot be taken back, so hide or delete the extension instead.
+
+Code that was published stays online after you delete an extension or take back a version, so projects that use it keep working. Do not put anything secret in it.
 
 ## Hosting a sandboxed extension
 
