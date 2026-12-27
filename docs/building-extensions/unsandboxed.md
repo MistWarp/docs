@@ -193,7 +193,7 @@ const Cast = Scratch.Cast;
 
 A sandboxed extension is walled off, so it can use `fetch` and similar freely. An unsandboxed extension runs with the page's full power, so it must check before reaching out to the network, opening windows, or redirecting. These checks stop projects from smuggling in arbitrary JavaScript (for example a `javascript:` redirect URL).
 
-Most checks answer straight away without asking the user. The microphone, camera, clipboard reading and location still ask. Any check can say no, so your code must handle that, behaving as it would with no internet connection.
+Most checks answer straight away without asking the user. The microphone, camera and location still ask. After a no, MistWarp does not ask again for ten seconds, and only after the person clicks or presses a key. After two, the answer stays no until the project is opened again. Any check can say no, so your code must handle that, behaving as it would with no internet connection.
 
 ### Network: fetch, WebSockets, images, audio
 
