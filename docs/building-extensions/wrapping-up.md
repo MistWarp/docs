@@ -16,6 +16,6 @@ If you need native-speed blocks, the [compiled extensions](/building-extensions/
 
 ## Getting help and contributing
 
-You can browse the MistWarp extension gallery, and find its submission instructions, at [extensions.mistium.com](https://extensions.mistium.com).
+When your extension is ready, [publish it](/building-extensions/share) so everyone can add it from the editor.
 
 Thanks for reading this far.

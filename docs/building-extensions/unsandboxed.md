@@ -12,13 +12,14 @@ MistWarp decides how to load each extension:
 
 - **Loaded from a file or pasted code**: the custom-extension dialog has a "Run extension without sandbox" checkbox. You choose.
 - **Loaded from a URL**: it runs unsandboxed automatically only if the URL begins with one of these trusted prefixes exactly:
+  - `https://api.mistwarp.org/v1/extensions/`, for [published extensions](/building-extensions/share)
   - `https://extensions.mistium.com/featured/`
   - `https://extensions.turbowarp.org/`
   - `http://localhost:8000/`
 
   Any other URL loads sandboxed. If your extension then fails because it needs the page, MistWarp opens the whole project in a [locked copy of the editor](/extensions/custom-extension#opening-projects-that-use-custom-extensions) and runs it unsandboxed there. There is no way to force an arbitrary URL to load unsandboxed, on purpose, to protect users from malicious extensions.
 
-Since you do not control the two gallery domains, during development you serve your extension from `http://localhost:8000/`. Point your [local server](/building-extensions/introduction) at port 8000. It must be `localhost` on port `8000` exactly; `127.0.0.1` and `0.0.0.0` will not be treated as trusted.
+During development you serve your extension from `http://localhost:8000/`. Point your [local server](/building-extensions/introduction) at port 8000. It must be `localhost` on port `8000` exactly; `127.0.0.1` and `0.0.0.0` will not be treated as trusted.
 
 ## The template
 

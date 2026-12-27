@@ -9,7 +9,22 @@ Extensions add extra blocks to the palette that are not part of the core block c
 
 ## Adding an extension
 
-Click the **Add Extension** button in the bottom-left corner of the editor (the icon below the blocks palette). This opens the extension library. Click any extension to load it. Its blocks are added to your project immediately and are saved with the project, so anyone who opens the project later gets the same blocks.
+Click the **Add Extension** button in the bottom-left corner of the editor (the icon below the blocks palette). This opens the extension window. The list is on the left. Choose an extension to see more about it on the right: who made it, what it can use, its documentation and its versions. Press **Add to project** to load it. Its blocks are added to your project immediately and are saved with the project, so anyone who opens the project later gets the same blocks. The window stays open, so you can add several.
+
+You can do all of it from the keyboard: type to search, move with the arrow keys and press Enter to add.
+
+The list is grouped by where extensions come from:
+
+- **Scratch** has the extensions you know from Scratch.
+- **Community** has extensions people published on MistWarp. Every version is checked before it appears. The heart votes for one you like.
+- **MistWarp** has the extensions built into MistWarp.
+- **TurboWarp** has the TurboWarp gallery.
+
+## Extensions in your project
+
+**In this project**, at the top of the list, has the extensions the project uses. Choose one to jump to its blocks, open its code or remove it.
+
+When a community extension has a newer version, it is marked **Update** in the list. Projects never change version by themselves. If the new version drops or changes blocks your project uses, MistWarp tells you which ones and asks first.
 
 Some extensions do more than add blocks:
 
@@ -18,24 +33,24 @@ Some extensions do more than add blocks:
 
 ## Built-in vs remote extensions
 
-MistWarp ships with two kinds of extension in the library:
+There are two kinds of extension in the window:
 
 - **Built-in** extensions are bundled with the editor and load instantly, offline. These include MistWarp Blocks, Patching, Music, Pen, Video Sensing, Text to Speech, Translate, Makey Makey, and the hardware extensions.
-- **Remote** extensions are downloaded from a URL the first time you load them, so they need an internet connection to load. Face Sensing is one of these. The library also links out to the full MistWarp extension gallery at [extensions.mistium.com](https://extensions.mistium.com/), which hosts hundreds of community extensions.
+- **Remote** extensions are downloaded from a URL the first time you load them, so they need an internet connection to load. Face Sensing and everything under **Community** and **TurboWarp** are remote.
 
 A few built-in extensions also need the internet to actually work (not just to load): Text to Speech and Translate call an online service every time you use them, and hardware extensions may fetch firmware or connection assets.
 
 ## Loading a custom extension
 
-If an extension is not in the library, you can load it yourself from a URL, a local file, or pasted JavaScript source. Open the extension library and choose **Custom Extension**. See [Custom Extensions](/extensions/custom-extension) for the details, including the difference between sandboxed and unsandboxed extensions and what runs in a locked copy of the editor.
+If an extension is not in the window, you can load it yourself from a URL, a local file, or pasted JavaScript source. Open the extension window and choose **Load from link or file**. See [Custom Extensions](/extensions/custom-extension) for the details, including the difference between sandboxed and unsandboxed extensions and what runs in a locked copy of the editor.
 
 ## Compatibility with Scratch
 
-Some extensions are marked as incompatible with Scratch (MistWarp Blocks, Patching, and most custom extensions). Projects that use them will not run on scratch.mit.edu. The library warns you before loading one of these. Extensions that came from Scratch itself (Music, Pen, Video Sensing, Text to Speech, Translate, Makey Makey, and the LEGO / micro:bit / Vernier hardware extensions) stay compatible with Scratch.
+Some extensions are marked as incompatible with Scratch (MistWarp Blocks, Patching, and most custom extensions). Projects that use them will not run on scratch.mit.edu. Extensions that came from Scratch itself (Music, Pen, Video Sensing, Text to Speech, Translate, Makey Makey, and the LEGO / micro:bit / Vernier hardware extensions) stay compatible with Scratch.
 
 ## Writing your own
 
-If you want to build an extension rather than just use one, start with [Building Extensions: Introduction](/building-extensions/introduction).
+If you want to build an extension rather than just use one, start with [Building Extensions: Introduction](/building-extensions/introduction). When it works, you can [publish it](/building-extensions/share).
 
 ## See also
 
