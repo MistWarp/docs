@@ -18,7 +18,7 @@ People publish extensions at [mistwarp.org/extensions](https://mistwarp.org/exte
 
 The published file is the cleaned code the reviewers read, not the file that was sent. It also records what each version can use, such as the network or the clipboard. A project that uses a version able to run code the project supplies opens in a [locked copy of the editor](/extensions/custom-extension).
 
-The file's address, `/v1/extensions/<id>/<version>/<id>.js`, always returns the same bytes, so projects keep working when the author publishes something newer.
+The file's address, `/v1/extensions/<id>/<version>/<id>.js`, always returns the same bytes, so projects keep working when the author publishes something newer, takes the version back or deletes the extension. Only an admin removing the extension takes its code offline.
 
 If a request to Claude fails, the version goes back into the queue and is tried again later. After eight failed attempts it is denied, so nothing is ever published without a finished review.
 
@@ -26,7 +26,8 @@ If a request to Claude fails, the version goes back into the queue and is tried 
 
 - Five submissions per person in 24 hours. New extensions and updates both count. Forms refused for a mistake do not.
 - One version of an extension is reviewed at a time, and version numbers only go up.
-- A published ID belongs to its author.
+- A published ID belongs to its author. It becomes free when the author deletes the extension and no project used it. The address in the store is never given to anyone else.
+- A banner is a PNG, JPG or WebP image of up to 1 MB. Banners, descriptions, tags and links are not reviewed. The site shows the reviewer's own summary, and what the code can use, next to them.
 - Site admins have no daily limit.
 
 ## Routes
@@ -38,10 +39,15 @@ All of them are under `/v1`.
 | `GET /extensions` | Everyone | Lists published extensions. Takes `q`, `author`, `limit` and `offset` |
 | `GET /extensions/:id` | Everyone | One extension with its published versions. Its author also sees the others, with reasons |
 | `GET /extensions/:id/:version/:file` | Everyone | The code of a published version |
+| `GET /extensions/:id/projects` | Everyone | Shared projects that use it, most viewed first. Takes `limit` and `offset` |
 | `POST /extensions` | Signed in | Sends a new extension |
 | `POST /extensions/:id/versions` | Its author | Sends a new version |
 | `POST /extensions/:id/vote` | Signed in | `{vote: true}` or `{vote: false}`. Authors cannot vote for their own |
 | `POST /extensions/:id/hide`, `/show` | Its author | Takes it off the list or puts it back. Projects that use it keep working |
+| `PUT /extensions/:id` | Its author | Changes `description`, `tags` and `homepage`. Answers 409 while a version is being reviewed |
+| `POST /extensions/:id/banner`, `DELETE` | Its author | Sets the banner from the `banner` field of a form, or removes it |
+| `DELETE /extensions/:id/versions/:version` | Its author | Withdraws a version that waits, or takes back a published one. The store returns to the newest version left |
+| `DELETE /extensions/:id` | Its author | Deletes it. Its votes, banner and waiting versions go with it |
 | `GET /me/extensions` | Signed in | Your extensions and how many submissions are left today |
 | `POST /admin/store/extensions` | Admins | Lists an extension from the old gallery under its author's account |
 | `POST /admin/store/extensions/:id/remove`, `/restore` | Admins | Removes an extension everywhere, with a reason. Its files answer 410, and projects that use it are unshared |
@@ -93,4 +99,4 @@ Run the worker as its own system user that cannot read the API's `data` folder o
 MISTWARP_TOKEN=<an admin's token> python3 scripts/import_extensions.py ../extensions.mistium
 ```
 
-Running it again only sends what changed. Imported extensions keep the projects that were counted for their old addresses, and removing one also blocks those addresses.
+Running it again only sends what changed. It keeps details the author edited, and does not bring back a version they took back. Imported extensions keep the projects that were counted for their old addresses, and removing one also blocks those addresses.
