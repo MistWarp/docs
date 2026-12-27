@@ -16,7 +16,7 @@ People publish extensions at [mistwarp.org/extensions](https://mistwarp.org/exte
    - The **judge** reads the code as people will run it, together with the listing and the previous version.
 4. The version is published only when all of them find nothing wrong. One finding is enough to deny it. The author gets a notification with the reason.
 
-The published file is the cleaned code the reviewers read, not the file that was sent. It also records what each version can use, such as the network or the clipboard. The editor asks before a project loads a version that can run code the project supplies.
+The published file is the cleaned code the reviewers read, not the file that was sent. It also records what each version can use, such as the network or the clipboard. A project that uses a version able to run code the project supplies opens in a [locked copy of the editor](/extensions/custom-extension).
 
 The file's address, `/v1/extensions/<id>/<version>/<id>.js`, always returns the same bytes, so projects keep working when the author publishes something newer.
 

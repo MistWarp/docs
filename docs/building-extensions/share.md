@@ -19,7 +19,7 @@ Sign in and open [mistwarp.org/extensions](https://mistwarp.org/extensions), the
 
 Claude reads every version before it is published, which usually takes a few minutes. You get a notification when it is out, or one that says what to fix. An extension is denied when it does something people would not expect from its description, takes account data, loads code from somewhere else, hides what it does, or contains text written to the reviewer. Comments are removed from the published file, except license notices.
 
-Published extensions appear on the site and in the editor for everyone. They run with full access, because the exact file was checked. MistWarp only asks first when a project uses an extension that can run code the project supplies, such as one with a "run JavaScript" block.
+Published extensions appear on the site and in the editor for everyone. They run with full access, because the exact file was checked. An extension that can run code the project supplies, such as one with a "run JavaScript" block, opens the project in a [locked copy of the editor](/extensions/custom-extension).
 
 To release an update, choose **New version** on the extension's page. Version numbers only go up, and an older version stays available for projects that use it until they update. If you rename or remove blocks, people are warned before they update.
 
