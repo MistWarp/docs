@@ -21,7 +21,7 @@ This file has no update checker, so check for newer releases yourself when you w
 
 ## Installable web app
 
-[packager.warp.mistium.com](https://packager.warp.mistium.com/) is a web app that tries to keep working offline after you load it once. This is experimental, so do not rely on it for anything important; prefer the standalone HTML build for guaranteed offline use.
+[mistwarp.org/package](https://mistwarp.org/package/) is a web app that tries to keep working offline after you load it once. This is experimental, so do not rely on it for anything important; prefer the standalone HTML build for guaranteed offline use.
 
 ## See also
 
