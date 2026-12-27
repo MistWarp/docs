@@ -38,6 +38,8 @@ Once connected, the window lists everyone in the room. Each person shows their a
 
 **Copy Room URL to Share** copies the invite link, and **Leave Room** disconnects you.
 
+Projects that run their own code, such as JavaScript blocks or unsandboxed extensions, work in a session too. The code runs for everyone, each in a locked copy of the editor that cannot reach their account or their other projects. If someone adds code like this during a session, the project opens again in the locked copy for each person. See [Opening projects that use custom extensions](/extensions/custom-extension#opening-projects-that-use-custom-extensions).
+
 ## Host controls and privacy
 
 The person who created the room is the host and has extra controls:

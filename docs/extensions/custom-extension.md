@@ -42,7 +42,8 @@ You edit, save and undo as usual. A few things work differently in a project lik
 - It takes a little longer to open.
 - Data that extensions store in the browser, and Code mode changes you have not applied, are kept for that project only. If you opened the project from a file, they are gone when you close it, unless you save it to MistWarp first.
 - To open another project file, use the **File** menu instead of dropping it on the editor.
-- During a [live session](/editor/collaboration), these parts are off. They run again when you leave.
+
+In a [live session](/editor/collaboration), the code runs for everyone who joins, each in their own locked copy. It can see the names of the people in the session.
 
 If the project closes its own editor, choose **Open again**. It opens the last saved or backed up version.
 
