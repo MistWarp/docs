@@ -74,7 +74,7 @@ The account area on the right of the menu bar shows:
 - Navigation to the rest of the MistWarp site.
 - Your **Rotur account**, or a sign-in prompt. Signing in enables Save to MistWarp, sharing, and cloud sync of your settings.
 
-A **project title** field sits in the middle when you own the project. On project pages you may also see a view counter, a **Share** button, a **Remix** button, and a **See community** button, depending on the project and whether you are signed in. A **Feedback** link is always available.
+A **project title** field sits in the middle when you own the project. On project pages you may also see a **Share** button, a **Remix** button, and a **See community** button, depending on the project and whether you are signed in. A **Feedback** link is always available.
 
 ## See also
 
