@@ -24,10 +24,10 @@ The editor does not limit how many cloud variables a project has (Scratch stops 
 | --- | --- |
 | New projects made in MistWarp, and remixes of them | MistWarp's, `wss://cloud.mistwarp.org` |
 | Projects made in MistWarp before it had its own server | TurboWarp's, `wss://clouddata.turbowarp.org` |
-| Projects imported from a file, unless they were made in MistWarp and use its server | TurboWarp's |
+| Projects imported from a file, unless it is a Scratch project (`.sb3`) file exported from a project that uses MistWarp's server | TurboWarp's |
 | Projects from Scratch | TurboWarp's |
 
-The choice is saved in the project. Opening and saving an older project does not move it, because its values would stay behind on the other server. Turning a project into a git repository and cloning it again leaves the choice out, so the clone uses TurboWarp's server.
+The choice is saved in the project. Opening and saving an older project does not move it, because its values would stay behind on the other server. MistWarp's own `.mwp` files, which **Save to your computer** makes, and git repositories leave the choice out, so a project opened from one uses TurboWarp's server. To keep the choice in a file, use **File > Export > Scratch project (.sb3)**.
 
 If the server can't be reached, MistWarp says so and keeps trying. It never switches to the other server.
 
@@ -41,7 +41,7 @@ A packaged copy connects to one server, chosen when you package it, wherever you
 - **An unlisted or unpublished project, or someone else's project,** shares values between its packaged copies only. If you publish it later, copies you packaged before that keep separate values.
 - **An older project you have not published** keeps the project ID its copies have always used.
 
-**Packaging on the packager's own page.** Copies share values with each other but not with the project page, because a project file does not say which page it belongs to. Package from the editor to share with the page. Files made in MistWarp and files packaged there for the first time use MistWarp's server. Projects loaded from Scratch stay on TurboWarp's.
+**Packaging on the packager's own page.** Copies share values with each other but not with the project page, because a project file does not say which page it belongs to. Package from the editor to share with the page. Files packaged there for the first time use MistWarp's server. Projects loaded from Scratch stay on TurboWarp's.
 
 The packager remembers in your browser what you have packaged. If you packaged a project at the packager's old address or in another browser, it counts as new. To keep sharing values with those earlier copies, load a file with the same name as before, because the project ID comes from the name, then choose **Use TurboWarp's server** under **Cloud Variables**. If you had set your own project ID, enter that one again.
 
