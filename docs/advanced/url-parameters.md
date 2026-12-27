@@ -69,7 +69,7 @@ https://mistwarp.org/?project_url=https://example.com/project.sb3
 
 | Parameter | Value | What it does |
 |-----------|-------|--------------|
-| `extension` | URL | Loads a custom extension. Can be repeated to load several. |
+| `extension` | URL | Loads a custom extension. Can be repeated to load several. A project saved on MistWarp ignores it, unless the extension is a [published](/building-extensions/share) one or the project already uses it. |
 
 ```
 https://mistwarp.org/?extension=https://example.com/a.js&extension=https://example.com/b.js

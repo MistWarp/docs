@@ -42,7 +42,7 @@ A few built-in extensions also need the internet to actually work (not just to l
 
 ## Loading a custom extension
 
-If an extension is not in the window, you can load it yourself from a URL, a local file, or pasted JavaScript source. Open the extension window and choose **Load from link or file**. See [Custom Extensions](/extensions/custom-extension) for the details, including the difference between sandboxed and unsandboxed extensions and what runs in a locked copy of the editor.
+If an extension is not in the window, you can load it yourself from a URL, a local file, or pasted JavaScript source. Open the extension window and choose **Load from link or file**. See [Custom Extensions](/extensions/custom-extension) for the details and what an extension can do.
 
 ## Compatibility with Scratch
 

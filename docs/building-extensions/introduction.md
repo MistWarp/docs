@@ -50,8 +50,6 @@ python3 -m http.server 8080
 
 That serves the current folder at `http://localhost:8080/`. Put a file called `hello-world.js` in that folder and confirm you can open [http://localhost:8080/hello-world.js](http://localhost:8080/hello-world.js) in your browser before continuing.
 
-For now use a port **other than 8000**. Port 8000 is special: it is one of the URLs MistWarp trusts to run [unsandboxed](/building-extensions/unsandboxed), which comes with extra responsibilities we are not ready for yet. Start sandboxed.
-
 Later we introduce [a purpose-built development server](/building-extensions/better-development-server), but starting with the most primitive setup keeps the moving parts visible.
 
 ## Next steps

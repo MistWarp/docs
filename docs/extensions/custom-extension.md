@@ -14,26 +14,11 @@ Open **Add Extension** and choose **Load from link or file**.
 - **From a file** - upload a `.js` file from your computer. The extension's code is embedded in the project.
 - **From text** - paste the JavaScript source directly.
 
-## Sandboxed vs unsandboxed
+## What a custom extension can do
 
-When you load a custom extension you choose whether to run it sandboxed or unsandboxed.
+Custom extensions start by themselves, whether you add one or open a project that has one. They run [unsandboxed](/building-extensions/unsandboxed): an extension can read and change anything in the project and its editor, so all of its blocks work.
 
-- **Sandboxed** extensions run in an isolated worker. They can add blocks and do computation, but they cannot touch the page, the VM internals, or the renderer directly. This is the safer default and is enough for most extensions.
-- **Unsandboxed** extensions run with full access to the runtime, the renderer, and the page. They can do things sandboxed extensions cannot (custom reporters that read sprite state, direct rendering, and so on), but they can also do anything the page can do.
-
-As a user, prefer sandboxed unless the extension specifically needs unsandboxed access. If you are writing an extension, [Sandboxed](/building-extensions/sandbox) and [Unsandboxed](/building-extensions/unsandboxed) explain the trade-offs in detail.
-
-## Opening projects that use custom extensions
-
-Custom extensions in a project start by themselves, in the sandbox. There is no prompt, and they cannot reach your account or your other projects.
-
-Some things only work with access to the whole page:
-
-- raw JavaScript blocks from [Patching](/extensions/patching)
-- extensions that run code you type into a block, such as EvalPlus
-- custom extensions that refuse to run in the sandbox
-
-These start by themselves too. MistWarp opens the project in a locked copy of the editor, below the menu bar. Code in the project can change anything inside that copy, but it cannot reach your account, your saved projects, your backups or your settings. If it wants to do something on Rotur, MistWarp asks you first.
+It cannot reach your account, your saved projects, your backups or your settings, because MistWarp keeps the project apart from them. If it wants to do something on Rotur, MistWarp asks you first. The same goes for raw JavaScript blocks from [Patching](/extensions/patching).
 
 MistWarp also asks before a project uses your camera, microphone or location. The project gets nothing until you choose **Allow**. If you say no twice, it cannot ask again until you open the project again. Reading the clipboard does not ask.
 
@@ -47,7 +32,7 @@ In a [live session](/editor/collaboration), the code runs for everyone who joins
 
 If the project closes its own editor, choose **Open again**. It opens the last saved or backed up version.
 
-In the MistWarp desktop app and in class accounts, these parts start turned off. A notice lists them, with a **Turn on** button for each.
+Class accounts cannot use custom extensions or JavaScript blocks. In the MistWarp desktop app, custom extensions run in [a sandbox](/building-extensions/sandbox) instead. Extensions that need more than that, and raw JavaScript blocks, start turned off. A notice lists them, with a **Turn on** button for each.
 
 :::warning
 **Turn on** gives code full access, so it could change or delete your projects. Only use it if you trust whoever made the project.
@@ -63,5 +48,4 @@ Custom extension blocks appear as their own category, just like built-in extensi
 
 - [Extensions Overview](/extensions/overview)
 - [Building Extensions: Introduction](/building-extensions/introduction)
-- [Sandboxed extensions](/building-extensions/sandbox)
 - [Unsandboxed extensions](/building-extensions/unsandboxed)
