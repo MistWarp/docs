@@ -40,7 +40,6 @@ MistWarp also asks before a project uses your camera, microphone or location. Th
 You edit, save and undo as usual. A few things work differently in a project like this:
 
 - It takes a little longer to open.
-- The backpack is empty.
 - Data that extensions store in the browser is gone when you close the project.
 - Code mode changes that are not applied are lost when you close the project.
 - To open another project file, use the **File** menu instead of dropping it on the editor.
